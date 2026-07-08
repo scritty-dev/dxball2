@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DX-Ball 2: WASM Edition</title>
+  <!-- Google Fonts for retro/futuristic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header banner -->
+    <header class="game-header">
+      <div class="logo-container">
+        <h1 class="logo-neon">DX-BALL <span class="accent">2</span></h1>
+        <span class="sub-logo">RUST + WebAssembly</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span id="score-val" class="stat-val">000000</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LEVEL</span>
+          <span id="level-val" class="stat-val">1 / 100</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LIVES</span>
+          <span id="lives-val" class="stat-val">❤❤❤</span>
+        </div>
+        <button id="hud-sound-toggle" class="sound-toggle-btn" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Game Board layout -->
+    <div class="main-layout">
+      <!-- Left sidebar: Powerups indicator list -->
+      <aside class="sidebar left-sidebar">
+        <div class="panel-header">ACTIVE MODIFIERS</div>
+        <div id="modifiers-list" class="panel-body empty">
+          <span class="no-modifiers">No active modifiers</span>
+        </div>
+        
+        <div class="panel-header" style="margin-top: 20px;">HIGH SCORES</div>
+        <div id="high-scores-list" class="panel-body scroll-scores">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+
+      <!-- Center column: The game canvas -->
+      <main class="canvas-container">
+        <div class="canvas-glow-wrapper">
+          <canvas id="game-canvas" width="600" height="800"></canvas>
+          
+          <!-- Loading Screen Overlay -->
+          <div id="loading-overlay" class="overlay active">
+            <div class="loader-spinner"></div>
+            <h3>LOADING WASM MODULE...</h3>
+            <p>Compiling Rust game physics engine...</p>
+          </div>
+
+          <!-- Custom Audio Activation Prompt Overlay -->
+          <div id="audio-overlay" class="overlay hidden">
+            <div class="prompt-box">
+              <h2>DX-BALL 2 SETUP</h2>
+              <p>Choose your audio preference. Sound effects and synth loops are generated dynamically using Web Audio.</p>
+              <div class="btn-group" style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px; width: 100%;">
+                <button id="activate-audio-btn" class="cyber-btn color-glow" style="width: 100%;">PLAY WITH RETRO SOUND</button>
+                <button id="play-silent-btn" class="cyber-btn" style="width: 100%; border-color: #ff007f; background: linear-gradient(135deg, rgba(127, 0, 75, 0.4), rgba(61, 0, 34, 0.4)); box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);">PLAY SILENTLY</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right sidebar: Powerup Guide Chart -->
+      <aside class="sidebar right-sidebar">
+        <div class="panel-header">POWERUP REFERENCE</div>
+        <div class="panel-body powerup-grid">
+          <div class="guide-item"><span class="pill pill-green">W</span> <span>Widen Paddle</span></div>
+          <div class="guide-item"><span class="pill pill-red">S</span> <span>Shrink Paddle</span></div>
+          <div class="guide-item"><span class="pill pill-green">C</span> <span>Sticky Catch</span></div>
+          <div class="guide-item"><span class="pill pill-purple">M</span> <span>Multi-Ball</span></div>
+          <div class="guide-item"><span class="pill pill-yellow">L</span> <span>Laser Cannon</span></div>
+          <div class="guide-item"><span class="pill pill-orange">F</span> <span>Fireball</span></div>
+          <div class="guide-item"><span class="pill pill-cyan">T</span> <span>Through Ball</span></div>
+          <div class="guide-item"><span class="pill pill-blue">P</span> <span>Power Shield</span></div>
+          <div class="guide-item"><span class="pill pill-green">E</span> <span>Extra Life</span></div>
+          <div class="guide-item"><span class="pill pill-red">D</span> <span>Death (Danger!)</span></div>
+        </div>
+        
+        <div class="panel-header" style="margin-top: 20px;">KEYBOARD CONTROLS</div>
+        <div class="panel-body text-guide">
+          <p><strong>Move Paddle:</strong> Mouse or <span class="key">←</span> / <span class="key">→</span> arrow keys</p>
+          <p><strong>Release Ball:</strong> Left Click or <span class="key">Spacebar</span></p>
+          <p><strong>Shoot Lasers:</strong> Left Click or <span class="key">Spacebar</span></p>
+          <p><strong>Pause / Unpause:</strong> <span class="key">P</span> key</p>
+          <p><strong>Menu Select:</strong> Move mouse inside canvas and click board sets</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer info -->
+    <footer class="game-footer">
+      <p>Retro synth soundtrack dynamically synthesized by Web Audio. Built on Rust, WebAssembly, and Vite.</p>
+    </footer>
+  </div>
+  
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

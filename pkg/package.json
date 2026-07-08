@@ -1,0 +1,15 @@
+{
+  "name": "dxball2",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "dxball2_bg.wasm",
+    "dxball2.js",
+    "dxball2.d.ts"
+  ],
+  "main": "dxball2.js",
+  "types": "dxball2.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

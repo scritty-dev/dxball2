@@ -1,0 +1,30 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_rustgame_free: (a: number, b: number) => void;
+export const rustgame_draw: (a: number, b: any) => void;
+export const rustgame_get_active_powerups: (a: number) => [number, number];
+export const rustgame_get_level: (a: number) => number;
+export const rustgame_get_lives: (a: number) => number;
+export const rustgame_get_paddle_width: (a: number) => number;
+export const rustgame_get_paddle_x: (a: number) => number;
+export const rustgame_get_score: (a: number) => number;
+export const rustgame_get_state: (a: number) => [number, number];
+export const rustgame_init_levels: (a: number) => any;
+export const rustgame_new: (a: number, b: number) => number;
+export const rustgame_next_level: (a: number) => void;
+export const rustgame_set_state_to_menu: (a: number) => void;
+export const rustgame_start_game: (a: number, b: number) => void;
+export const rustgame_toggle_pause: (a: number) => void;
+export const rustgame_update: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number];
+export const wasm_bindgen__convert__closures_____invoke__h266b16f861b491f8: (a: number, b: number, c: any) => [number, number];
+export const wasm_bindgen__convert__closures_____invoke__h3bcf985788a8cb6e: (a: number, b: number, c: any, d: any) => void;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_exn_store: (a: number) => void;
+export const __externref_table_alloc: () => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_destroy_closure: (a: number, b: number) => void;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;
